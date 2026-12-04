@@ -38,7 +38,7 @@ import java.util.Optional;
  */
 public final class EndCycleModule implements FlexModule {
 
-    private static final ModuleInfo INFO = ModuleInfo.of("endcycle", "End Cycle", "0.1.0")
+    private static final ModuleInfo INFO = ModuleInfo.of("endcycle", "End Cycle", "0.1.1")
             .describedAs("Once a month the End's island is rebuilt, the dragon egg goes back to nobody and the "
                     + "dragon returns")
             .by("Raindancer118");

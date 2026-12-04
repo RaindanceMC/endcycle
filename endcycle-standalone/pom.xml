@@ -23,8 +23,8 @@
     <properties>
         <!-- The name the server sees, and the name of its data folder. -->
         <plugin.name>RainsEndCycle</plugin.name>
-        <!-- 0.1.0: the first release. -->
-        <plugin.version>0.1.0</plugin.version>
+        <!-- 0.1.0: the first release. 0.1.1: the log names the next reset in German time. -->
+        <plugin.version>0.1.1</plugin.version>
     </properties>
 
     <dependencies>

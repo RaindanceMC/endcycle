@@ -3,6 +3,7 @@ package de.raindancer.modules.endcycle.service;
 import de.raindancer.core.platform.log.LogChannel;
 import de.raindancer.core.platform.util.Scheduling;
 import de.raindancer.modules.endcycle.EndCycleSettings;
+import de.raindancer.modules.endcycle.model.CycleSchedule;
 import de.raindancer.modules.endcycle.rules.EntryRule;
 import de.raindancer.modules.endcycle.util.PermissionNodes;
 import org.bukkit.Chunk;
@@ -118,7 +119,7 @@ public final class CycleRunner implements IEndCycleService {
             Scheduling.global(plugin, () -> {
                 running.set(false);
                 announcer.finished(rebuilt, outcome);
-                log.info("The End has started over. Next time: {}.", service.nextReset());
+                log.info("The End has started over. Next time: {}.", CycleSchedule.when(service.nextReset()));
             });
         });
     }
