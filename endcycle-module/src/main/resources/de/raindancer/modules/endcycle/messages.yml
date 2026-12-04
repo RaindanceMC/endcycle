@@ -1,0 +1,27 @@
+# Rain's End Cycle: every line this module says. Offered as a floor; an owner's own wording wins.
+endcycle:
+
+  countdown-reminder: "<gray>The End starts over in <white><remaining></white>, on <white><when></white>. The island is rebuilt, the egg goes back to nobody and the dragon returns."
+  countdown-bar: "<gray>The End starts over in <white><bold><clock></bold></white>"
+  countdown-title: "<white><bold><seconds></bold></white>"
+  countdown-subtitle: "<gray>The End starts over"
+  starting: "<gray>The End starts over now. Its island is rebuilt and closed until it is done."
+  done: "<gray>The End is back. The island is new, last month's egg is gone, and the dragon waits for a new fight."
+  done-without-island: "<gray>The End is back. Last month's egg is gone and the dragon waits for a new fight. The island was left as it was."
+  dragon-waits: "<gray>The dragon returns as soon as somebody reaches the island. Whoever beats it gets this month's egg."
+  done-title: "<bold>The End</bold>"
+  done-subtitle: "<gray>has started over"
+  moved-out: "<yellow>The End's island is being rebuilt. You have been sent back until it is done."
+  entry-refused: "<yellow>The End's island is being rebuilt. Come back in a minute."
+
+  status: "<gray>The End is in month <white><month></white>. It starts over on <white><when></white>, in <white><remaining></white>."
+  status-off: "<gray>The End is in month <white><month></white>. It starts over only when staff start it."
+  status-running: "<yellow>The End is starting over right now, into month <white><month></white>."
+  status-egg-waiting: "<gray>This month's dragon has not been beaten yet."
+  status-egg-taken: "<gray>This month's dragon has been beaten and has laid its egg."
+
+  no-permission: "<red>Only staff can start the End over."
+  reset-confirm: "<yellow>This rebuilds the End's island, takes every dragon egg and brings the dragon back. Type /endcycle reset confirm to go ahead."
+  reset-started: "<green>The End starts over now."
+  reset-running: "<yellow>The End is already starting over."
+  usage: "<yellow>Usage: /endcycle status, or /endcycle reset confirm"

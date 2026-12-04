@@ -1,0 +1,35 @@
+id: endcycle-admin
+title: Running the monthly End
+summary: "Staff: when the End starts over, starting it by hand, and what to know before you do."
+intro: |
+  For staff. The End starts over by itself; this is what you can change and check.
+icon: END_CRYSTAL
+category: Staff
+order: 61
+module: endcycle
+permission: rainsendcycle.admin
+aliases: [endcycle-staff, end-reset-staff]
+keywords: [reset, dragon, egg, schedule, template, folia, bypass]
+related: [endcycle]
+sections:
+  - question: How do I start it now?
+    title: By hand
+    text: |
+      {cmd:/endcycle reset confirm} starts it over at once, the same as the scheduled one. It counts as this month's reset, so the next one is still the scheduled date after it.
+  - question: How do I change the date?
+    title: Schedule
+    text: |
+      In {run:/settings}: weekday ({setting:endcycle:day}), which one in the month ({setting:endcycle:week}, -1 for the last), time ({setting:endcycle:time}, German time) and whether it runs by itself at all ({setting:endcycle:enabled|onoff}).
+  - question: What exactly happens?
+    title: Steps
+    text: |
+      The month is counted up and written first. Players within {setting:endcycle:radius} blocks plus 32 are sent to the overworld ({setting:endcycle:overworld-world}) and nobody may enter {setting:endcycle:end-world}. Old eggs are taken from everybody online and from every loaded chunk. A second End with the same seed is made beside it, the island copied over block by block, and that second End deleted. Then the dragon is brought back.
+      A restart in the middle finishes the reset afterwards without counting the month twice.
+  - question: Who may stay in the End?
+    title: Bypass
+    text: |
+      Holders of <white>rainsendcycle.bypass</white> are neither sent out nor turned away. Nobody has it by default, operators included, because standing on the island while it is rebuilt puts you inside blocks.
+  - question: Anything to watch out for?
+    title: Limits
+    text: |
+      On Folia no world can be made at runtime, so the island is left as it is there; the egg and the dragon still reset. Eggs kept in another plugin's storage (vaults, mail, shops) go the moment they reach a player or an opened inventory.

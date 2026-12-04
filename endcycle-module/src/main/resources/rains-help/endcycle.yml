@@ -1,0 +1,37 @@
+id: endcycle
+title: The monthly End
+summary: Once a month the End's island is rebuilt, the dragon egg goes back to nobody and the dragon returns.
+intro: |
+  The dragon fight is not a one-time thing here. Every month the End starts over and there is a new egg to win.
+icon: DRAGON_EGG
+category: Worlds
+order: 35
+module: endcycle
+aliases: [dragon, egg, dragon-egg, end-reset, endreset]
+keywords: [ender dragon, egg, reset, monthly, island, respawn, the-end]
+commands: [endcycle]
+related: [endcycle-admin]
+sections:
+  - question: When does the End start over?
+    title: When
+    text: |
+      {if:endcycle:enabled}Every month, on the {setting:endcycle:week|number}. {setting:endcycle:day|name} at {setting:endcycle:time} German time (-1 means the last one in the month). {run:/endcycle} shows the exact date and how long it is until then.{else}On this server only when staff start it. {run:/endcycle} shows the current month.{/if}
+      A day, an hour, ten minutes and one minute before, everybody online is reminded. The last ten minutes run as a bar at the top of the screen.
+  - question: What happens to the island?
+    title: The island
+    text: |
+      The main island is rebuilt exactly as the world first made it, within {setting:endcycle:radius} blocks of the exit portal. Anything built there is gone, and so are dropped items and armour stands. Tamed or named animals stay.
+      The end gateways stay where they are, so the way to the outer islands is never lost. The outer islands are not touched.
+  - question: What happens to the dragon egg?
+    title: The egg
+    text: |
+      There is one egg per month. When the End starts over, last month's egg disappears wherever it is: in an inventory, an ender chest, a chest, a shulker box, a bundle, an item frame or placed as a block. An egg in a chunk or inventory nobody has loaded goes the moment it is loaded.
+      The new egg appears on the exit portal when the dragon dies, as the first time. Whoever takes it holds it until the next reset.
+  - question: When does the dragon come back?
+    title: The dragon
+    text: |
+      Right after the reset, as soon as somebody reaches the island: four crystals on the exit portal call it back, with beams and rebuilt pillars, as if players had placed them. If nobody beat last month's dragon, a fresh one appears within a minute instead.
+  - question: What if I'm in the End at that moment?
+    title: During the reset
+    text: |
+      Anybody on or near the main island is sent to their bed in the overworld, or its spawn, for the minute or two it takes. Nobody can enter the End until it is done; the portal tells you so. On the outer islands you stay where you are.
