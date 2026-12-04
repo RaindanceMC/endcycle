@@ -134,8 +134,14 @@ public final class IslandRebuilder implements IEndCycleService {
                 .thenCombine(end.getChunkAtAsync(key.x(), key.z()), (from, to) -> new ChunkSnapshot[]{
                         from.getChunkSnapshot(false, false, false), to.getChunkSnapshot(false, false, false)})
                 .thenAccept(snapshots -> Scheduling.async(plugin, () -> {
-                    List<Change> changes = diff(area, key, snapshots[0], snapshots[1], end.getMinHeight(),
-                            end.getMaxHeight());
+                    List<Change> changes;
+                    try {
+                        changes = diff(area, key, snapshots[0], snapshots[1], end.getMinHeight(), end.getMaxHeight());
+                    } catch (RuntimeException failure) {
+                        // Uncaught here, the chunk would count as in flight for ever and the reset never finish.
+                        fail(key, failure, failed, finished);
+                        return;
+                    }
                     Scheduling.global(plugin, () -> end.getChunkAtAsync(key.x(), key.z()).thenAccept(chunk -> {
                         apply(end, changes);
                         changed.addAndGet(changes.size());
