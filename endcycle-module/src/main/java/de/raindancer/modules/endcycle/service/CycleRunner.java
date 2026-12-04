@@ -103,7 +103,9 @@ public final class CycleRunner implements IEndCycleService {
                 done(false, DragonReviver.Outcome.NO_FIGHT);
                 return;
             }
-            rebuilder.rebuild(end, rebuilt -> done(rebuilt, reviver.revive(end)));
+            // The fight and the portal's blocks belong to the region around 0,0, which on Folia is not the global one.
+            rebuilder.rebuild(end, rebuilt -> Scheduling.region(plugin, new Location(end, 0, 64, 0),
+                    () -> done(rebuilt, reviver.revive(end))));
         });
     }
 
